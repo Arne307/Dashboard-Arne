@@ -25,6 +25,12 @@
    - Touchflächen auf mindestens 44 px gebracht (Abhaken, Tagesnavigation,
      Löschen).
 
+   NEU IN FASSUNG 11 (30.11.2026)
+   Bus: Mo 14:20, Di 16:00, Mi 16:00, Do 16:00 (nach dem Tanzen 14:15-15:15),
+   Fr 15:20. Training: Oberkörper zweimal (Mo = A, Fr = B), Di Beine kompakt
+   (60 Min), Mi/So Ruhe, Do Schulsport + Tanzen, Sa Lauf. Ferien-Countdown
+   zählt jetzt Schultage (ohne Wochenende, Feiertage, Ferien).
+   ---------------------------------------------------------
    NEU IN FASSUNG 10
    Sprache auf Spanisch 2 (Kra, W18) umgestellt (einmalig auch für gespeicherte
    Einstellungen). Schrittziel pro Tag mit Fortschrittsbalken, Balken je Tag in
@@ -1046,18 +1052,19 @@ function schultag(dow){
    frisch, und der Sonntag danach belastet nur den Oberkörper.
    ========================================================= */
 const TRAINING = {
-  1:{ titel:"Ruhetag · Dehnen & Mobilisation", dauer:"ca. 30 Min", von:"18:50", bis:"19:20",
-      hinweis:"Kein Krafttraining. Nach dem langen Schultag und der Nachhilfe nur lockern.",
+  1:{ titel:"Oberkörper A · Brust, Schulter-Push & Bauch", dauer:"ca. 75 Min", von:"15:15", bis:"16:30",
+      hinweis:"Montag ist der Tag mit der meisten Zeit: Bus schon 14:20 zu Hause. Reiner Oberkörper, vor der Nachhilfe um 17 Uhr.",
       uebungen:[
-        {n:"Faszienrollen Rücken & Beine", s:"6–8 Min", e:"Faszienrolle", a:"Langsam, an harten Stellen verweilen"},
-        {n:"Hüftbeuger-Dehnung (Ausfallschritt)", s:"3 × 45 s pro Seite", e:"Matte", a:"Vom langen Sitzen in der Schule"},
-        {n:"Brust- & Schulteröffner an der Wand", s:"3 × 40 s", e:"Wand / Band", a:"Gegen die Schulter-Rundung vom Schreiben"},
-        {n:"Katze-Kuh & Thorax-Rotation", s:"2 × 10 pro Seite", e:"Matte", a:"Wirbelsäule mobil halten"},
-        {n:"Nacken & seitliche Halsmuskeln", s:"2 × 30 s pro Seite", e:"—", a:"Sanft, ohne Zug am Kopf"},
-        {n:"Band Pull-Aparts", s:"2 × 15", e:"Widerstandsband", tag:"reha", a:"Schulter stabil für Dienstag"}
+        {n:"Dips an der Stange", s:"3–4 × 8–12", e:"Dipstation", a:"Tiefe Brustdehnung, Ellbogen eng"},
+        {n:"Liegestütze auf Parallettes", s:"3 × 10–15", e:"Parallettes", a:"Volle ROM, Schultern tief"},
+        {n:"Kurzhantel Fliegende", s:"3 × 12–15", e:"KH / Matte", a:"Leicht, Dehnung ohne Schmerz"},
+        {n:"Erhöhte Pike Push-ups", s:"3 × 8–10", e:"Parallettes + Erhöhung", tag:"skill", a:"Hüfte hoch, Druck für Handstand"},
+        {n:"Hängendes Beinheben", s:"3 × 10–12", e:"Klimmzugstange", tag:"bauch", a:"Ohne Schwung zur Brust"},
+        {n:"Hollow Body Hold", s:"3 × 30–45 s", e:"Matte", tag:"bauch", a:"Unteren Rücken fest am Boden"},
+        {n:"Schulter Abduktion", s:"2 × 15", e:"Band / KH", tag:"reha", a:"Bis Schulterhöhe anheben"}
       ]},
-  2:{ titel:"Beine & Calisthenics-Skill", dauer:"ca. 75 Min", von:"15:15", bis:"16:30",
-      hinweis:"Der Tag mit der meisten Zeit — Bus schon 14:20 zu Hause. Bis zum Samstagslauf sind die Beine wieder frisch.",
+  2:{ titel:"Beine & Calisthenics-Skill", dauer:"ca. 60 Min", von:"16:45", bis:"17:45",
+      hinweis:"Bus kommt erst 16:00, deshalb die kompakte Fassung. Bis zum Samstagslauf sind die Beine wieder frisch.",
       uebungen:[
         {n:"Handstand gegen Wand", s:"4 × 20–30 s", e:"Freie Wand", tag:"skill", a:"Bauch zur Wand, Schulterdruck hoch"},
         {n:"Bulgarian Split Squats", s:"3 × 10–12 pro Seite", e:"Bank + KH/LH", a:"Kräftigt Beine & Lauf-Gelenke"},
@@ -1068,7 +1075,7 @@ const TRAINING = {
         {n:"Seitstütz (Side Plank)", s:"3 × 40–60 s pro Seite", e:"Matte", tag:"bauch", a:"Schräge Bauchmuskeln & Hüfte"}
       ]},
   3:{ titel:"Ruhetag · Dehnen & Mobilisation", dauer:"ca. 30 Min", von:"19:10", bis:"19:40",
-      hinweis:"Kein Krafttraining. Bereitet die Beine und Schultern auf die vier Stunden Schulsport am Donnerstag vor.",
+      hinweis:"Kein Krafttraining. Bereitet Beine und Schultern auf die vier Stunden Schulsport am Donnerstag vor.",
       uebungen:[
         {n:"Faszienrollen Oberschenkel & Waden", s:"6–8 Min", e:"Faszienrolle", a:"Vorbereitung auf den Sport morgen"},
         {n:"Beinrückseite im Sitzen", s:"3 × 45 s pro Seite", e:"Matte", a:"Rücken lang, nicht rund"},
@@ -1077,8 +1084,8 @@ const TRAINING = {
         {n:"Schulterkreisen & Armkreisen", s:"2 × 15", e:"—", a:"Gelenke warm für morgen"},
         {n:"Band Außenrotation", s:"2 × 15 pro Seite", e:"Widerstandsband", tag:"reha", a:"Schulter für Ballsport sichern"}
       ]},
-  4:{ titel:"Schulsport + Regeneration", dauer:"4 Std Schulsport · 30 Min Regeneration", von:"15:15", bis:"15:45",
-      hinweis:"Donnerstag zählt als fünfter Bewegungstag: 3.–6. Stunde Sport in der Schule. Danach kein Krafttraining, nur ausrollen und dehnen.",
+  4:{ titel:"Schulsport + Tanzen + Regeneration", dauer:"4 Std Schulsport · Tanzen · 30 Min Regeneration", von:"18:15", bis:"18:45",
+      hinweis:"Donnerstag: 3.–6. Stunde Sport, dazu Tanzen von 14:15 bis 15:15. Danach kein Krafttraining, nur ausrollen und dehnen. Bus erst 16:00.",
       uebungen:[
         {n:"Ausrollen Beine & Gesäß", s:"8–10 Min", e:"Faszienrolle", a:"Nach vier Stunden Sport zuerst lockern"},
         {n:"Waden & Achillessehne", s:"3 × 40 s pro Seite", e:"Stufe", a:"Die am stärksten belastete Stelle"},
@@ -1086,16 +1093,15 @@ const TRAINING = {
         {n:"Bird Dog", s:"2 × 12 pro Seite", e:"Matte", tag:"reha", a:"Rumpf beruhigen, Rücken schonen"},
         {n:"Beine hoch an die Wand", s:"5 Min", e:"Wand", a:"Beine entlasten, Puls runterfahren"}
       ]},
-  5:{ titel:"Brust, Schulter-Push & Bauch", dauer:"ca. 75 Min", von:"16:15", bis:"17:30",
-      hinweis:"Reiner Oberkörper — die Beine bleiben frisch für den Lauf am Samstag.",
+  5:{ titel:"Oberkörper B · Rücken, Zug & Bauch", dauer:"ca. 75 Min", von:"16:15", bis:"17:30",
+      hinweis:"Zweiter Oberkörpertag der Woche. Freitag ist der Bus um 15:20 da, danach bleibt Zeit. Die Beine bleiben frisch für den Lauf am Samstag.",
       uebungen:[
-        {n:"Dips an der Stange", s:"3–4 × 8–12", e:"Dipstation", a:"Tiefe Brustdehnung, Ellbogen eng"},
-        {n:"Liegestütze auf Parallettes", s:"3 × 10–15", e:"Parallettes", a:"Volle ROM, Schultern tief"},
-        {n:"Kurzhantel Fliegende", s:"3 × 12–15", e:"KH / Matte", a:"Leicht, Dehnung ohne Schmerz"},
-        {n:"Erhöhte Pike Push-ups", s:"3 × 8–10", e:"Parallettes + Erhöhung", tag:"skill", a:"Hüfte hoch, Druck für Handstand"},
-        {n:"Hängendes Beinheben", s:"3 × 10–12", e:"Klimmzugstange", tag:"bauch", a:"Ohne Schwung zur Brust"},
-        {n:"Hollow Body Hold", s:"3 × 30–45 s", e:"Matte", tag:"bauch", a:"Unteren Rücken fest am Boden"},
-        {n:"Schulter Abduktion", s:"2 × 15", e:"Band / KH", tag:"reha", a:"Bis Schulterhöhe anheben"}
+        {n:"Klimmzüge (Pull-ups)", s:"4 × 6–10", e:"Klimmzugstange", a:"Voller Aushang, Brust zur Stange"},
+        {n:"Inverted Rows (Rudern)", s:"3 × 10–12", e:"Dipstange", a:"Körper gestreckt, Schulterblätter zusammen"},
+        {n:"Hyperextensions", s:"3 × 12–15", e:"ATX Bank", a:"Rückenstrecker & Gesäß anspannen"},
+        {n:"L-Sit / Tuck L-Sit", s:"3 × max. Zeit", e:"Parallettes", tag:"bauch", a:"Aktiv aus Schultern rausdrücken"},
+        {n:"Ab Wheel / Rollouts", s:"3 × 10–12", e:"Wackelbrett/Rolle", tag:"bauch", a:"Volle Rumpfspannung"},
+        {n:"Schulter Wechselseitig", s:"2 × 15", e:"Widerstandsband", tag:"reha", a:"Sanfte Zugbewegung zur Stabilisierung"}
       ]},
   6:{ titel:"10 km Lauf", dauer:"ca. 70 Min", von:"09:30", bis:"10:40",
       hinweis:"Fester Wochenhöhepunkt. Letzter Beintag war Dienstag, die Beine sind erholt.",
@@ -1104,19 +1110,19 @@ const TRAINING = {
         {n:"10 km Hauptlauf", s:"gleichmäßiges Tempo", e:"—", a:"So schnell, dass Reden noch geht"},
         {n:"Auslaufen & Dehnen", s:"8–10 Min", e:"Matte", a:"Waden, Oberschenkel, Hüfte"}
       ]},
-  0:{ titel:"Rücken, Zug & Bauch", dauer:"ca. 75 Min", von:"10:00", bis:"11:15",
-      hinweis:"Oberkörper am Tag nach dem Lauf — die Beine bekommen frei.",
+  0:{ titel:"Ruhetag · Dehnen & Mobilisation", dauer:"ca. 30 Min", von:"10:00", bis:"10:30",
+      hinweis:"Kein Krafttraining. Nach dem Lauf lockern, dann ist die Woche ab Montag wieder frisch.",
       uebungen:[
-        {n:"Klimmzüge (Pull-ups)", s:"4 × 6–10", e:"Klimmzugstange", a:"Voller Aushang, Brust zur Stange"},
-        {n:"Inverted Rows (Rudern)", s:"3 × 10–12", e:"Dipstange", a:"Körper gestreckt, Schulterblätter zusammen"},
-        {n:"Hyperextensions", s:"3 × 12–15", e:"ATX Bank", a:"Rückenstrecker & Gesäß anspannen"},
-        {n:"L-Sit / Tuck L-Sit", s:"3 × max. Zeit", e:"Parallettes", tag:"bauch", a:"Aktiv aus Schultern rausdrücken"},
-        {n:"Ab Wheel / Rollouts", s:"3 × 10–12", e:"Wackelbrett/Rolle", tag:"bauch", a:"Volle Rumpfspannung"},
-        {n:"Schulter Wechselseitig", s:"2 × 15", e:"Widerstandsband", tag:"reha", a:"Sanfte Zugbewegung zur Stabilisierung"}
+        {n:"Faszienrollen Rücken & Beine", s:"6–8 Min", e:"Faszienrolle", a:"Langsam, an harten Stellen verweilen"},
+        {n:"Hüftbeuger-Dehnung (Ausfallschritt)", s:"3 × 45 s pro Seite", e:"Matte", a:"Vom vielen Sitzen"},
+        {n:"Brust- & Schulteröffner an der Wand", s:"3 × 40 s", e:"Wand / Band", a:"Gegen die Schulter-Rundung"},
+        {n:"Katze-Kuh & Thorax-Rotation", s:"2 × 10 pro Seite", e:"Matte", a:"Wirbelsäule mobil halten"},
+        {n:"Nacken & seitliche Halsmuskeln", s:"2 × 30 s pro Seite", e:"—", a:"Sanft, ohne Zug am Kopf"},
+        {n:"Band Pull-Aparts", s:"2 × 15", e:"Widerstandsband", tag:"reha", a:"Schulter stabil für die Woche"}
       ]}
 };
 
-const WARMUP = "Vor Di, Fr und So: 10–12 Min Mobilisation, Außen-/Innenrotation mit Band (2–3 × 15–20), Band Pull-Aparts (2 × 15).";
+const WARMUP = "Vor Mo, Di und Fr: 10–12 Min Mobilisation, Außen-/Innenrotation mit Band (2–3 × 15–20), Band Pull-Aparts (2 × 15).";
 
 /* =========================================================
    Tagesablauf
@@ -1127,7 +1133,7 @@ const WARMUP = "Vor Di, Fr und So: 10–12 Min Mobilisation, Außen-/Innenrotati
    ========================================================= */
 const ABENDGRENZE = "20:30";
 
-const HEIMKUNFT = {1:"16:00", 2:"14:20", 3:"16:00", 4:"14:20", 5:"15:20"};
+const HEIMKUNFT = {1:"14:20", 2:"16:00", 3:"16:00", 4:"16:00", 5:"15:20"};
 
 const MORGEN = [
   {t:"06:15", n:"Aufstehen & fertig machen"},
@@ -1136,25 +1142,27 @@ const MORGEN = [
 ];
 
 const ROUTINE = {
-  /* ---- Montag: Ruhetag, Nachhilfe 17–18 ---- */
+  /* ---- Montag: Oberkörper, Bus 14:20, Nachhilfe 17–18 ---- */
   1:[
-    {t:"16:00", n:"Zu Hause (Bus)"},
-    {von:"16:15", bis:"17:00", kind:"lernen", n:"Lernen", faecher:true},
+    {t:"14:20", n:"Zu Hause (Bus)"},
+    {von:"14:30", bis:"15:00", n:"Mittagessen"},
+    {von:"16:30", bis:"17:00", n:"Duschen & Pause"},
     {von:"17:00", bis:"18:00", kind:"nachhilfe", n:"Nachhilfe"},
     {von:"18:10", bis:"18:40", n:"Abendessen"},
-    {von:"19:30", bis:"20:20", kind:"lernen", n:"Vertiefung & Hausaufgaben"},
+    {von:"18:50", bis:"19:30", kind:"lernen", n:"Lernen", faecher:true},
+    {von:"19:40", bis:"20:20", kind:"lernen", n:"Vertiefung & Hausaufgaben"},
     {t:"20:30", n:"Abendroutine, runterkommen"},
     {t:"21:45", n:"Bildschirm aus, Tag abschließen"},
     {t:"22:15", n:"Schlafen"}
   ],
-  /* ---- Dienstag: Beine & Skill, Bus schon 14:20 ---- */
+  /* ---- Dienstag: Beine & Skill, Bus erst 16:00 ---- */
   2:[
-    {t:"14:20", n:"Zu Hause (Bus)"},
-    {von:"14:30", bis:"15:00", n:"Mittagessen"},
-    {von:"16:30", bis:"17:00", n:"Duschen & Pause"},
-    {von:"17:00", bis:"18:00", kind:"lernen", n:"Lernen", faecher:true},
-    {von:"18:10", bis:"18:40", n:"Abendessen"},
-    {von:"18:50", bis:"19:50", kind:"lernen", n:"Vertiefung & Hausaufgaben"},
+    {t:"16:00", n:"Zu Hause (Bus)"},
+    {von:"16:10", bis:"16:40", n:"Mittagessen"},
+    {von:"17:45", bis:"18:15", n:"Duschen & Pause"},
+    {von:"18:15", bis:"18:45", n:"Abendessen"},
+    {von:"18:50", bis:"19:35", kind:"lernen", n:"Lernen", faecher:true},
+    {von:"19:45", bis:"20:25", kind:"lernen", n:"Vertiefung & Hausaufgaben"},
     {t:"20:30", n:"Abendroutine, runterkommen"},
     {t:"21:45", n:"Bildschirm aus, Tag abschließen"},
     {t:"22:15", n:"Schlafen"}
@@ -1170,19 +1178,19 @@ const ROUTINE = {
     {t:"21:45", n:"Bildschirm aus, Tag abschließen"},
     {t:"22:15", n:"Schlafen"}
   ],
-  /* ---- Donnerstag: vier Stunden Schulsport, dafür viel Lernzeit ---- */
+  /* ---- Donnerstag: vier Stunden Schulsport, Tanzen 14:15–15:15, Bus 16:00 ---- */
   4:[
-    {t:"14:20", n:"Zu Hause (Bus)"},
-    {von:"14:30", bis:"15:00", n:"Mittagessen"},
-    {von:"16:00", bis:"17:00", kind:"lernen", n:"Lernen", faecher:true},
-    {von:"17:15", bis:"17:55", kind:"lernen", n:"Lernen, zweiter Block"},
-    {von:"18:15", bis:"18:45", n:"Abendessen"},
-    {von:"19:00", bis:"19:30", kind:"lernen", n:"Vertiefung & Hausaufgaben"},
+    {von:"14:15", bis:"15:15", kind:"training", n:"Tanzen", detail:"14:15–15:15 Uhr"},
+    {t:"16:00", n:"Zu Hause (nach dem Tanzen)"},
+    {von:"16:10", bis:"16:40", n:"Mittagessen"},
+    {von:"16:45", bis:"17:30", kind:"lernen", n:"Lernen", faecher:true},
+    {von:"17:40", bis:"18:10", n:"Abendessen"},
+    {von:"19:00", bis:"19:40", kind:"lernen", n:"Vertiefung & Hausaufgaben"},
     {t:"20:30", n:"Abendroutine, runterkommen"},
     {t:"21:45", n:"Bildschirm aus, Tag abschließen"},
     {t:"22:15", n:"Schlafen"}
   ],
-  /* ---- Freitag: Push, Abend bleibt frei ---- */
+  /* ---- Freitag: Oberkörper B, Abend bleibt frei ---- */
   5:[
     {t:"15:20", n:"Zu Hause (Bus)"},
     {von:"15:30", bis:"16:00", n:"Mittagessen"},
@@ -1201,7 +1209,7 @@ const ROUTINE = {
     {von:"18:30", bis:"19:00", n:"Abendessen"},
     {t:"22:30", n:"Schlafen"}
   ],
-  /* ---- Sonntag: Pull, Woche vorbereiten ---- */
+  /* ---- Sonntag: Ruhetag, Woche vorbereiten ---- */
   0:[
     {t:"08:00", n:"Aufstehen & Frühstück"},
     {von:"11:15", bis:"11:45", n:"Duschen & Pause"},
@@ -1313,6 +1321,14 @@ function naechsterSchultag(date){
   }
   return addDays(date,1);
 }
+/* Anzahl Schultage von a bis b, beide eingeschlossen (Mo–Fr, ohne Feiertage/Ferien) */
+function schultageZaehlen(a,b){
+  let n = 0;
+  for(let d=new Date(a); iso(d)<=iso(b); d=addDays(d,1)){
+    if(d.getDay()>=1 && d.getDay()<=5 && !freiTag(d)) n++;
+  }
+  return n;
+}
 /* Letzter Schultag vor einem Datum (für „letzter Schultag vor den Ferien“) */
 function letzterSchultagVor(date){
   for(let i=1;i<=60;i++){
@@ -1345,7 +1361,7 @@ function trainingFuer(date){
   if(dow===4 && schulfrei(date)){
     return Object.assign({}, tr, {
       titel:"Ausrollen & Dehnen", dauer:"ca. 30 Min",
-      hinweis:"Heute kein Schulsport, weil schulfrei. Locker ausrollen und dehnen."
+      hinweis:"Heute schulfrei, also kein Schulsport. Locker ausrollen und dehnen."
     });
   }
   return tr;
@@ -1752,7 +1768,7 @@ function tagesplan(date){
     }else if(kind === "nachhilfe"){
       detail = r.von + "–" + r.bis + " Uhr";
     }else{
-      detail = "Tagesablauf";
+      detail = r.detail || "Tagesablauf";
     }
     items.push({kind:kind, start:start, dauer:dauer, titel:titel, detail:detail});
   });
@@ -2774,12 +2790,13 @@ function renderFerienCountdown(){
       const t = tageZwischen(heute, start);
       const letzter = letzterSchultagVor(start);
       const tl = tageZwischen(heute, letzter);
-      if(t===1) html = "<b>Morgen</b> beginnen die "+next[0];
-      else html = "Noch <b>"+pl(t,"Tag","Tage")+"</b>"+(t>=7 ? " ("+dauerText(t)+")" : "")+" bis zu den <b>"+next[0]+"</b>";
-      zeile2 = "Ferien "+start.getDate()+"."+(start.getMonth()+1)+"."
-        +" – "+parseInt(next[2].slice(8),10)+"."+parseInt(next[2].slice(5,7),10)+"."
-        +" · letzter Schultag: "+datumKurz(letzter)
-        +(tl===0 ? " (heute)" : tl===1 ? " (morgen)" : "");
+      const sd = schultageZaehlen(heute, letzter);   // heute mitgezählt, falls Schultag
+      html = sd>0
+        ? "Noch <b>"+pl(sd,"Schultag","Schultage")+"</b> bis zu den <b>"+next[0]+"</b>"
+        : "Heute ist der <b>letzte Schultag</b> vor den <b>"+next[0]+"</b>";
+      zeile2 = "Letzter Schultag: "+datumKurz(letzter)+(tl===0 ? " (heute)" : tl===1 ? " (morgen)" : "")
+        +" · Ferien ab "+start.getDate()+"."+(start.getMonth()+1)+"."
+        +" · in "+pl(t,"Tag","Tagen")+(t>=7 ? " ("+dauerText(t)+")" : "");
     }
   }
   // Nächster einzelner freier Schultag (Feiertag / unterrichtsfrei), nicht in Ferien
