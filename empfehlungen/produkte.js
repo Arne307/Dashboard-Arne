@@ -12,7 +12,7 @@ const PRODUKTE = [
     titel: "Erfolg ist leicht",
     text: "Buch von Bettina Pfeffer für Frauen, die viel leisten und mal anders ran wollen.",
     link: " https://www.checkout-ds24.com/redir/669017/arneullma996/ ",
-    bild: " bild: "erfolg-ist-leicht.jpg", ",
+    bild:  bild: "erfolg-ist-leicht.jpg",
     kategorie: "Bücher",
     datum: "2026-12-04"
   }
