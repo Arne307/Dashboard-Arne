@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<!--
+  ====================================================================
+  LIEBLINGSSACHEN-SEITE (Affiliate-Empfehlungen)
+  Das ist NICHT das Dashboard. Diese Datei liegt im Ordner "empfehlungen".
+  Neue Produkte: Block direkt unter "var PRODUKTE = [" einfügen.
+  ====================================================================
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lieblingssachen · Empfehlungen</title>
+<meta name="description" content="Meine Empfehlungen – Werbung, enthält Affiliate-Links.">
+<style>
+  :root { --bg:#eaeded; --card:#ffffff; --text:#0f1111; --muted:#565959; --line:#d5d9d9; --navy:#232f3e; --btn:#ffa41c; --btn-line:#e08b00; --soft:#fff6e5; --soft-line:#f6d9a3; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.5; }
+  .wrap { max-width:980px; margin:0 auto; padding:20px 16px 48px; }
+  .werbung-badge { display:block; text-align:center; color:var(--muted); font-size:.75rem; margin-bottom:10px; }
+  header { text-align:center; margin-bottom:16px; }
+  header h1 { font-size:1.6rem; margin-bottom:4px; color:var(--navy); }
+  header p { color:var(--muted); font-size:.95rem; }
+
+  .tabs { display:flex; gap:8px; margin:0 auto 14px; max-width:600px; }
+  .tab { flex:1; font:inherit; font-weight:600; font-size:.92rem; padding:11px 8px; border-radius:22px; border:1px solid var(--line); background:var(--card); color:var(--navy); cursor:pointer; }
+  .tab[aria-selected="true"] { background:var(--navy); border-color:var(--navy); color:#fff; }
+  .tab:focus-visible { outline:3px solid var(--btn); outline-offset:2px; }
+
+  .info { max-width:600px; margin:0 auto 16px; background:var(--soft); border:1px solid var(--soft-line); border-radius:12px; padding:12px 14px; font-size:.82rem; color:#374151; }
+  .info strong { display:block; color:var(--navy); margin-bottom:2px; font-size:.88rem; }
+
+  .suche { display:block; width:100%; max-width:600px; margin:0 auto; background:var(--card); border:1px solid var(--line); color:var(--text); border-radius:12px; padding:12px 14px; font-size:1rem; }
+  .suche::placeholder { color:var(--muted); }
+
+  h2 { font-size:1.1rem; margin:26px 0 12px; color:var(--navy); }
+  .raster { display:grid; grid-template-columns:repeat(auto-fill, minmax(165px, 1fr)); gap:12px; }
+
+  .kachel { position:relative; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; text-decoration:none; color:inherit; }
+  .kachel:active { transform:scale(.99); }
+  .foto { aspect-ratio:1/1; background:linear-gradient(135deg,#e5e7eb,#f3f4f6); background-size:cover; background-position:center; }
+  .neu { position:absolute; top:8px; left:8px; background:var(--navy); color:#fff; font-size:.68rem; font-weight:700; padding:3px 8px; border-radius:6px; }
+  .body { padding:10px 12px 12px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .titel { font-weight:600; font-size:.92rem; }
+  .text { color:var(--muted); font-size:.8rem; flex:1; }
+  .bewertung { display:flex; align-items:center; gap:6px; font-size:.78rem; color:var(--muted); flex-wrap:wrap; }
+  .sterne { position:relative; display:inline-block; font-size:.95rem; letter-spacing:1px; color:#d5d9d9; line-height:1; }
+  .sterne span { position:absolute; left:0; top:0; overflow:hidden; white-space:nowrap; color:#ff9900; }
+  .knopf { margin-top:4px; text-align:center; background:var(--btn); border:1px solid var(--btn-line); color:#0f1111; font-weight:600; font-size:.84rem; padding:9px 8px; border-radius:20px; }
+  .hinweis { text-align:center; color:var(--muted); font-size:.68rem; }
+
+  .leer { text-align:center; color:var(--muted); margin-top:28px; display:none; }
+
+  footer { margin-top:34px; text-align:center; font-size:.78rem; color:var(--muted); }
+  footer a { color:var(--muted); margin:0 8px; }
+  footer p { margin:10px auto 0; max-width:640px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="werbung-badge">Werbung · Affiliate-Links</span>
+
+  <header>
+    <h1>Meine Lieblingssachen</h1>
+    <p>Dinge, die ich mag und gern weiterempfehle.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Bereiche">
+    <button class="tab" role="tab" id="tab-amazon" data-bereich="amazon" aria-selected="true">Amazon</button>
+    <button class="tab" role="tab" id="tab-kurse" data-bereich="kurse" aria-selected="false">Online-Kurse &amp; Bücher</button>
+  </div>
+
+  <div class="info">
+    <strong>So funktioniert diese Seite</strong>
+    Das hier ist eine Empfehlungsliste und kein Shop. Mit einem Klick kommst du direkt zum Anbieter, zum Beispiel auf das echte Amazon, und kaufst dort ganz normal. Auf dieser Seite wird nichts bezahlt und nichts gespeichert. Für dich bleibt der Preis gleich, ich bekomme bei einem Kauf eine kleine Provision.
+  </div>
+
+  <input class="suche" id="suche" type="search" placeholder="Suchen …" aria-label="Produkte durchsuchen">
+
+  <div id="liste" role="tabpanel" aria-live="polite"></div>
+  <p class="leer" id="leer">Nichts gefunden.</p>
+
+  <footer>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+    <p>Als Amazon-Partner verdiene ich an qualifizierten Käufen.</p>
+    <p>Werbung: Diese Seite enthält Affiliate-Links. Bei einem Kauf über einen dieser Links erhalte ich eine Provision, der Preis bleibt für dich gleich. Preise und Verfügbarkeit findest du beim jeweiligen Anbieter. Amazon und das Amazon-Logo sind Marken von Amazon.com, Inc. Diese Seite gehört nicht zu Amazon.</p>
+  </footer>
+
+</div>
+
+<script>
+/* ==========================================================
+   PRODUKTLISTE – neue Blöcke direkt unter "var PRODUKTE = ["
+   einfügen (neueste oben). Nach jedem Block ein Komma.
+   bereich: "amazon" (Reiter Amazon) oder "kurse" (Reiter Kurse & Bücher)
+   shop: Name des Anbieters, steht auf dem Knopf.
+   sterne: Bewertung als Zahl, z.B. 4.6 (optional)
+   bewertungen: Anzahl als Text, z.B. "12.345 Bewertungen" (optional)
+   ========================================================== */
+var PRODUKTE = [
+  {
+    titel: "Stanley Quencher H2.0 FlowState, 1,18 L (Rose Quartz)",
+    text: "Der beliebte Trinkbecher mit Strohhalm, Griff und Deckel. Laut Hersteller hält er Getränke lange kalt und ist spülmaschinenfest.",
+    link: "https://www.amazon.de/dp/B0CNTWY3VM?tag=ererere007-21",
+    bild: "stanley-quencher.jpg",
+    bereich: "amazon",
+    kategorie: "Lieblingssachen",
+    shop: "Amazon",
+    datum: "2026-12-12"
+  },
+  {
+    titel: "Erfolg ist leicht",
+    text: "Buch von Bettina Pfeffer für Frauen, die viel leisten und mal anders ran wollen.",
+    link: "https://www.checkout-ds24.com/redir/669017/arneullma996/",
+    bild: "erfolg-ist-leicht.jpg.PNG",
+    bereich: "kurse",
+    kategorie: "Bücher",
+    shop: "Digistore24",
+    datum: "2026-12-04"
+  }
+];
+</script>
+
+<script>
+(function () {
+  var NEU_TAGE = 7;
+  var STANDARD = "amazon";
+  var liste = document.getElementById("liste");
+  var leer = document.getElementById("leer");
+  var suche = document.getElementById("suche");
+  var tabs = document.querySelectorAll(".tab");
+  var aktiv = STANDARD;
+
+  function istNeu(datum) {
+    var t = new Date(datum + "T00:00:00");
+    if (isNaN(t)) return false;
+    return (Date.now() - t.getTime()) / 86400000 <= NEU_TAGE;
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function kachel(p) {
+    var a = el("a", "kachel");
+    a.href = p.link;
+    a.target = "_blank";
+    a.rel = "sponsored noopener";
+
+    var foto = el("div", "foto");
+    if (p.bild) foto.style.backgroundImage = "url('" + p.bild + "'), linear-gradient(135deg,#e5e7eb,#f3f4f6)";
+    a.appendChild(foto);
+
+    if (istNeu(p.datum)) a.appendChild(el("span", "neu", "NEU"));
+
+    var body = el("div", "body");
+    body.appendChild(el("div", "titel", p.titel));
+    body.appendChild(el("div", "text", p.text));
+    if (p.sterne) {
+      var bw = el("div", "bewertung");
+      var st = el("span", "sterne", "\u2605\u2605\u2605\u2605\u2605");
+      var fill = el("span", "", "\u2605\u2605\u2605\u2605\u2605");
+      fill.style.width = Math.max(0, Math.min(5, p.sterne)) / 5 * 100 + "%";
+      st.appendChild(fill);
+      bw.appendChild(st);
+      var t = String(p.sterne).replace(".", ",");
+      if (p.bewertungen) t += " (" + p.bewertungen + ")";
+      bw.appendChild(el("span", "", t));
+      body.appendChild(bw);
+    }
+    var shop = p.shop || "Anbieter";
+    body.appendChild(el("div", "knopf", "Bei " + shop + " ansehen"));
+    body.appendChild(el("div", "hinweis", "Du wechselst direkt zu " + shop));
+    a.appendChild(body);
+    return a;
+  }
+
+  function zeichnen() {
+    liste.textContent = "";
+    var f = suche.value.toLowerCase().trim();
+
+    var sortiert = PRODUKTE.slice().sort(function (a, b) {
+      return (b.datum || "").localeCompare(a.datum || "");
+    });
+
+    var gruppen = {};
+    var reihenfolge = [];
+    sortiert.forEach(function (p) {
+      if ((p.bereich || STANDARD) !== aktiv) return;
+      var passt = !f || (p.titel + " " + p.text + " " + p.kategorie).toLowerCase().indexOf(f) !== -1;
+      if (!passt) return;
+      var kat = p.kategorie || "Weitere";
+      if (!gruppen[kat]) { gruppen[kat] = []; reihenfolge.push(kat); }
+      gruppen[kat].push(p);
+    });
+
+    reihenfolge.forEach(function (kat) {
+      liste.appendChild(el("h2", "", kat));
+      var r = el("div", "raster");
+      gruppen[kat].forEach(function (p) { r.appendChild(kachel(p)); });
+      liste.appendChild(r);
+    });
+
+    leer.style.display = reihenfolge.length ? "none" : "block";
+  }
+
+  function waehle(bereich, hashSetzen) {
+    aktiv = bereich;
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].setAttribute("aria-selected", tabs[i].getAttribute("data-bereich") === bereich ? "true" : "false");
+    }
+    if (hashSetzen && window.history && history.replaceState) {
+      history.replaceState(null, "", bereich === STANDARD ? location.pathname + location.search : "#" + bereich);
+    }
+    zeichnen();
+  }
+
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener("click", function () {
+      waehle(this.getAttribute("data-bereich"), true);
+    });
+  }
+  suche.addEventListener("input", zeichnen);
+
+  // Direktlink: ...#kurse öffnet gleich den zweiten Reiter. Ohne Hash startet Amazon.
+  var start = (location.hash || "").replace("#", "");
+  waehle(start === "kurse" ? "kurse" : STANDARD, false);
+})();
+</script>
+</body>
+</html>
