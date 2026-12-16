@@ -22,7 +22,7 @@
   header h1 { font-size:1.6rem; margin-bottom:4px; color:var(--navy); }
   header p { color:var(--muted); font-size:.95rem; }
 
-  .tabs { display:flex; gap:8px; margin:0 auto 14px; max-width:600px; }
+  .tabs { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin:0 auto 14px; max-width:720px; }
   .tab { flex:1; font:inherit; font-weight:600; font-size:.92rem; padding:11px 8px; border-radius:22px; border:1px solid var(--line); background:var(--card); color:var(--navy); cursor:pointer; }
   .tab[aria-selected="true"] { background:var(--navy); border-color:var(--navy); color:#fff; }
   .tab:focus-visible { outline:3px solid var(--btn); outline-offset:2px; }
@@ -67,7 +67,9 @@
   </header>
 
   <div class="tabs" role="tablist" aria-label="Bereiche">
-    <button class="tab" role="tab" id="tab-amazon" data-bereich="amazon" aria-selected="true">Amazon</button>
+    <button class="tab" role="tab" id="tab-maedels" data-bereich="maedels" aria-selected="true">Für Mädels</button>
+    <button class="tab" role="tab" id="tab-jungs" data-bereich="jungs" aria-selected="false">Für Jungs</button>
+    <button class="tab" role="tab" id="tab-alle" data-bereich="alle" aria-selected="false">Für alle</button>
     <button class="tab" role="tab" id="tab-kurse" data-bereich="kurse" aria-selected="false">Online-Kurse &amp; Bücher</button>
   </div>
 
@@ -306,7 +308,13 @@ var PRODUKTE = [
 <script>
 (function () {
   var NEU_TAGE = 7;
-  var STANDARD = "amazon";
+  var STANDARD = "maedels";
+  var BEREICHE = ["maedels", "jungs", "alle", "kurse"];
+  var KATEGORIE_ZU_BEREICH = { "Für Mädels": "maedels", "Für Jungs": "jungs", "Für alle": "alle" };
+  function bereichVon(p) {
+    if (p.bereich === "kurse") return "kurse";
+    return KATEGORIE_ZU_BEREICH[p.kategorie] || p.bereich || STANDARD;
+  }
   var liste = document.getElementById("liste");
   var leer = document.getElementById("leer");
   var suche = document.getElementById("suche");
@@ -371,7 +379,7 @@ var PRODUKTE = [
     var gruppen = {};
     var reihenfolge = [];
     sortiert.forEach(function (p) {
-      if ((p.bereich || STANDARD) !== aktiv) return;
+      if (bereichVon(p) !== aktiv) return;
       var passt = !f || (p.titel + " " + p.text + " " + p.kategorie).toLowerCase().indexOf(f) !== -1;
       if (!passt) return;
       var kat = p.kategorie || "Weitere";
@@ -380,7 +388,7 @@ var PRODUKTE = [
     });
 
     reihenfolge.forEach(function (kat) {
-      liste.appendChild(el("h2", "", kat));
+      if (reihenfolge.length > 1) liste.appendChild(el("h2", "", kat));
       var r = el("div", "raster");
       gruppen[kat].forEach(function (p) { r.appendChild(kachel(p)); });
       liste.appendChild(r);
@@ -409,7 +417,7 @@ var PRODUKTE = [
 
   // Direktlink: ...#kurse öffnet gleich den zweiten Reiter. Ohne Hash startet Amazon.
   var start = (location.hash || "").replace("#", "");
-  waehle(start === "kurse" ? "kurse" : STANDARD, false);
+  waehle(BEREICHE.indexOf(start) !== -1 ? start : STANDARD, false);
 })();
 </script>
 </body>
