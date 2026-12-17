@@ -399,6 +399,7 @@ var PRODUKTE = [
 (function(){if(!/Dreame|Föhn|Pocket/i.test(PRODUKTE[7].titel)){return;}PRODUKTE.splice(7,1);var L={0:"B00kMuTYS",1:"B0cOrJH8I",2:"B08ZLJiOo",3:"B0aTiYEQL",4:"B02B06mZs",5:"B0h2SzxWU",6:"B034N2VtW",7:"B09jlxAWv",8:"B06Xc8VLy",9:"B03imozw1",11:"B05wHguut",12:"B0cHRHxwg",13:"B0gCQkrLv",14:"B0isEcodv",15:"B04mwN2C1",16:"B01YR84RL",17:"B0gxeOd6e",21:"B0btV1RWo",22:"B0gVMg53s",23:"B0fVySngo",24:"B06yAYTT8",25:"B07Cs4ii5",26:"B0hxpS3ve",27:"B06oQlz7q",28:"B0eihxIcG"};for(var k in L){if(PRODUKTE[k]){PRODUKTE[k].link="https://link.amazon/"+L[k];}}})();
 /* Korrektur 17.12. */
 (function(){var weg=/Sony|Star Wars|NeeDoh|3D-Stift|Gaming-Socken|Speed Champions/;for(var i=PRODUKTE.length-1;i>=0;i--){if(weg.test(PRODUKTE[i].titel)){PRODUKTE.splice(i,1);}}var Lk={"Biodance":"B00kMuTY3","Massagepistole":"B0gxeOd6e","Isolierbecher":"B0hxpS3ve","Faszienrolle":"B06oQlz7q","Zopfstrick":"B0eihxIcG"};PRODUKTE.forEach(function(p){for(var n in Lk){if(p.titel.indexOf(n)===0){p.link="https://link.amazon/"+Lk[n];}}});})();
+(function(){PRODUKTE.forEach(function(p){if(p.titel.indexOf("Mini-Massagepistole")===0){p.link="https://link.amazon/B0gxeOd6e";}});})();
 </script>
 
 <script>
